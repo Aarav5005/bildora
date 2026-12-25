@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TechStackTicker from './components/TechStackTicker';
 import Offerings from './components/Offerings';
 import Platform from './components/Platform';
 import Workflows from './components/Workflows';
@@ -58,7 +57,6 @@ export default function App() {
       {/* Main Experience Flow */}
       <main id="main" className="flex-grow">
         <Hero onOpenCalendly={handleOpenCalendly} />
-        <TechStackTicker />
         <Offerings />
         <Platform />
         <Workflows />
