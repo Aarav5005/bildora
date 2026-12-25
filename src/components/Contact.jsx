@@ -10,7 +10,12 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
+const WHATSAPP_URL = 'https://wa.me/918604155039?text=Hello%20Bildora';
+
 export default function Contact({ onOpenCalendly, selectedService = '', currency = 'INR' }) {
+  const handleWhatsAppRedirect = () => {
+    window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
+  };
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -359,7 +364,7 @@ export default function Contact({ onOpenCalendly, selectedService = '', currency
 
                 <button
                   type="button"
-                  onClick={onOpenCalendly}
+                  onClick={handleWhatsAppRedirect}
                   className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full text-sm font-bold text-[#09090b] bg-white hover:bg-slate-100 transition-all duration-200 shadow-md group cursor-pointer"
                 >
                   <span>Book a Discovery Call</span>

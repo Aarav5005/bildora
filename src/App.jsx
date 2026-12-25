@@ -14,7 +14,6 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CalendlyModal from './components/CalendlyModal';
-import WhatsAppButton from './components/WhatsAppButton';
 
 export default function App() {
   const [currency, setCurrency] = useState('INR');
@@ -80,9 +79,6 @@ export default function App() {
 
       {/* Footer */}
       <Footer onOpenCalendly={handleOpenCalendly} />
-
-      {/* Floating WhatsApp Quick-Chat Widget */}
-      <WhatsAppButton phoneNumber="918882558262" />
 
       {/* Calendly Booking Overlay */}
       <CalendlyModal
