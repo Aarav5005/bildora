@@ -2,9 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Menu, X, Sparkles } from 'lucide-react';
 import SpecularButton from './SpecularButton';
 
+const WHATSAPP_URL = 'https://wa.me/918604155039?text=Hello%20Bildora';
+
 export default function Navbar({ onOpenCalendly, currency, setCurrency }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleWhatsAppRedirect = () => {
+    window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -104,7 +110,7 @@ export default function Navbar({ onOpenCalendly, currency, setCurrency }) {
               thickness={1}
               followMouse={true}
               proximity={200}
-              onClick={onOpenCalendly}
+              onClick={handleWhatsAppRedirect}
             >
               <span>Book a call</span>
             </SpecularButton>
@@ -150,7 +156,7 @@ export default function Navbar({ onOpenCalendly, currency, setCurrency }) {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenCalendly();
+                  handleWhatsAppRedirect();
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold text-white bg-[#09090b] hover:bg-brand-600 shadow-sm"
               >

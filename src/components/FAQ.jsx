@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 
+const WHATSAPP_URL = 'https://wa.me/918604155039?text=Hello%20Bildora';
+
 export default function FAQ({ onOpenCalendly }) {
   const [openIdx, setOpenIdx] = useState(0);
+
+  const handleWhatsAppRedirect = () => {
+    window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
+  };
 
   const faqs = [
     {
@@ -100,7 +106,7 @@ export default function FAQ({ onOpenCalendly }) {
           </div>
           <button
             type="button"
-            onClick={onOpenCalendly}
+            onClick={handleWhatsAppRedirect}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#09090b] hover:bg-brand-600 transition-colors shrink-0 cursor-pointer shadow-sm"
           >
             <span>Book a Call</span>
