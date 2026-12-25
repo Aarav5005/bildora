@@ -203,9 +203,9 @@ function burst(){
 }
 resize();observer.observe(host);ready=true;burst();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){mode='idle';for(let p of letters){p.obj.position.copy(p.end);p.obj.quaternion.identity()}}
-drop.onclick=()=>{if(mode!=='fall')reset(true);if(sound.textContent==='Sound off')sound.onclick().catch(()=>{})};
-sound.onclick=async()=>{if(!audio){audio=new AudioContext();amp=audio.createGain();amp.gain.value=0;amp.connect(audio.destination);osc=[1,2.04,4.1].map((n,i)=>{let o=audio.createOscillator(),g=audio.createGain();g.gain.value=[.6,.27,.1][i];o.connect(g).connect(amp);o.start();return o})}if(sound.textContent==='Sound off'){await audio.resume();sound.textContent='Sound on'}else{await audio.suspend();sound.textContent='Sound off'}};
-function tap(){if(audio?.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=400+Math.random()*600;g.gain.value=.029;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}
+drop.onclick=()=>{if(mode!=='fall')reset(true);if(!embedded&&sound.textContent==='Sound off')sound.onclick().catch(()=>{})};
+sound.onclick=async()=>{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();amp=audio.createGain();amp.gain.value=0;amp.connect(audio.destination);osc=[1,2.04,4.1].map((n,i)=>{let o=audio.createOscillator(),g=audio.createGain();g.gain.value=[.6,.27,.1][i];o.connect(g).connect(amp);o.start();return o})}if(sound.textContent==='Sound off'){await audio.resume();sound.textContent='Sound on'}else{await audio.suspend();sound.textContent='Sound off'}};
+function tap(){if(embedded){parent.postMessage({channel:'bildora-v3-audio',type:'tap'},location.origin);return}if(audio?.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=400+Math.random()*600;g.gain.value=.029;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}
 function point(x,y){lastMove=performance.now();mouse=V((x-.5)*W,clamp(.51+H*(.774-y)-slope*(x-.5)*W+.35,.35,3.25),1)}
 root.onpointermove=e=>{if(e.target===drop)return;let b=root.getBoundingClientRect();point((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)};
 root.onpointerleave=()=>mouse=null;
@@ -345,7 +345,7 @@ function run(now){
  yaw.rotation.y=Math.atan2(-dz,dx);let bend=-Math.acos(clamp((h*h+dy*dy)/(2*L*L)-1,-.999,.999));arm.rotation.z=Math.atan2(dy,h)-bend/2;elbow.rotation.z=bend;hand.quaternion.copy(elbow.getWorldQuaternion(new T.Quaternion()).invert()).multiply(new T.Quaternion().setFromUnitVectors(V(0,-1,0),shaft));
  fingers.forEach((j,i)=>j.position.x=(i?1:-1)*(.122+.102*opening));
  let pose=[base.position.x,bend,arm.rotation.z],speed=1-Math.exp(-pose.reduce((v,x,i)=>v+Math.abs(x-old[i]),0)/Math.max(.001,dt)/5);old=pose;
- if(amp){amp.gain.setTargetAtTime(.04*speed,audio.currentTime,.05);osc.forEach((o,i)=>o.frequency.setTargetAtTime((100+150*speed)*[1,2.04,4.1][i],audio.currentTime,.05))}
+ if(embedded){parent.postMessage({channel:'bildora-v3-audio',type:'motion',speed},location.origin)}else if(amp){amp.gain.setTargetAtTime(.04*speed,audio.currentTime,.05);osc.forEach((o,i)=>o.frequency.setTargetAtTime((100+150*speed)*[1,2.04,4.1][i],audio.currentTime,.05))}
  base.updateMatrixWorld(true);for(const fn of hoses)fn();
  indicator.emissive.setHex(opening<.2?0x00ca79:0x0065af);
  if(lastLabel!==label)out.textContent=lastLabel=label;layerWord();renderer.render(scene,camera);requestAnimationFrame(run)
